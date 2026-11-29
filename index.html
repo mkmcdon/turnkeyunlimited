@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TurnKey Unlimited</title>
+  <meta name="description" content="TurnKey Unlimited: electronics design, educational games, marketing research and publishing.">
+  <meta name="theme-color" content="#071723">
+  <link rel="icon" href="images/favicon-64.png" type="image/png" sizes="64x64">
+  <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="TurnKey Unlimited">
+  <meta property="og:description" content="Electronics design, educational games, marketing research and publishing.">
+  <meta property="og:url" content="https://turnkeyunlimited.com/">
+  <meta property="og:image" content="https://turnkeyunlimited.com/images/social-preview.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <style>
+    :root {
+      --navy-950: #06131e; --navy-900: #081a28; --navy-850: #0c2233;
+      --ink: #e8f0f3; --muted: #9fb2be; --line: rgba(255,255,255,.09);
+      --teal: #33c1da; --teal-soft: #97ddea; --copper: #d38c47; --gold: #f0b766;
+      --max: 1120px;
+    }
+    * { box-sizing: border-box; }
+    html { background: var(--navy-950); }
+    body {
+      margin: 0; min-height: 100vh; display: flex; flex-direction: column;
+      font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--ink); line-height: 1.55;
+      background: radial-gradient(circle at 78% 12%, rgba(51,193,218,.14), transparent 30%),
+                  linear-gradient(160deg, var(--navy-950), var(--navy-850) 60%, #15364d);
+      position: relative;
+    }
+    body::before {
+      content: ""; position: fixed; inset: 0; pointer-events: none; opacity: .3;
+      background-image: linear-gradient(rgba(51,193,218,.09) 1px, transparent 1px),
+                        linear-gradient(90deg, rgba(51,193,218,.09) 1px, transparent 1px);
+      background-size: 54px 54px;
+      mask-image: radial-gradient(circle at 50% 30%, black 0 35%, transparent 80%);
+    }
+    a { color: inherit; }
+    .container { width: min(calc(100% - 32px), var(--max)); margin: 0 auto; position: relative; }
+
+    .hero { padding: 72px 0 40px; text-align: center; }
+    .key { width: 112px; margin: 0 auto 26px; display: block; filter: drop-shadow(0 18px 26px rgba(0,0,0,.35)); }
+    .wordmark { margin: 0; font-size: clamp(2.4rem, 6vw, 3.9rem); font-weight: 800; letter-spacing: .06em; line-height: 1.05; }
+    .wordmark span { color: var(--teal-soft); }
+    .tagline { margin: 16px auto 0; max-width: 560px; color: var(--muted); font-size: 1.12rem; }
+
+    .divisions { padding: 28px 0 72px; flex: 1; }
+    .division-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    .division {
+      position: relative; display: flex; flex-direction: column; gap: 6px;
+      padding: 26px 26px 24px; border-radius: 18px; border: 1px solid var(--line);
+      background: rgba(255,255,255,.04); text-decoration: none; transition: .2s ease;
+    }
+    .division h2 { margin: 0; font-size: 1.35rem; letter-spacing: -.01em; }
+    .division .kicker { font-size: .7rem; font-weight: 800; letter-spacing: .18em; color: var(--teal); text-transform: uppercase; }
+    .division p { margin: 0; color: var(--muted); font-size: .96rem; }
+    .division .go { margin-top: 14px; font-weight: 700; font-size: .92rem; color: var(--teal-soft); }
+    a.division:hover { transform: translateY(-3px); border-color: rgba(51,193,218,.45); background: rgba(51,193,218,.07); }
+    a.division:focus-visible { outline: 2px solid var(--teal); outline-offset: 3px; }
+    .division.live { border-color: rgba(51,193,218,.35); background: linear-gradient(160deg, rgba(51,193,218,.12), rgba(255,255,255,.03) 60%); }
+    .division.soon .kicker { color: var(--gold); }
+    .badge { position: absolute; top: 22px; right: 22px; font-size: .66rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; padding: 5px 9px; border-radius: 4px; }
+    .badge-live { background: rgba(51,193,218,.16); color: var(--teal-soft); }
+    .badge-soon { background: rgba(240,183,102,.12); color: var(--gold); }
+
+    footer { border-top: 1px solid var(--line); padding: 22px 0; color: #7f97a4; font-size: .8rem; }
+    footer .container { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+
+    @media (max-width: 700px) {
+      .hero { padding: 52px 0 28px; }
+      .key { width: 88px; }
+      .division-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="container">
+      <img class="key" src="images/turnkey-key.png" alt="TurnKey Unlimited key logo">
+      <h1 class="wordmark">TURNKEY <span>UNLIMITED</span></h1>
+      <p class="tagline">One key. Many doors. Choose where you'd like to go.</p>
+    </div>
+  </header>
+
+  <main class="divisions">
+    <div class="container division-grid">
+      <a class="division live" href="https://electronics.turnkeyunlimited.com/">
+        <span class="badge badge-live">Live</span>
+        <span class="kicker">Electronics</span>
+        <h2>TurnKey Unlimited Electronics</h2>
+        <p>Rapid PCB design, scoped to fit your project, from schematic to build and test.</p>
+        <span class="go">Visit Electronics →</span>
+      </a>
+      <a class="division live" href="https://arcademy.turnkeyunlimited.com/">
+        <span class="badge badge-live">Live</span>
+        <span class="kicker">Educational Games</span>
+        <h2>Arcademy</h2>
+        <p>Learning games for kids, homeschoolers and tutors.</p>
+        <span class="go">Visit Arcademy →</span>
+      </a>
+      <div class="division soon">
+        <span class="badge badge-soon">Coming soon</span>
+        <span class="kicker">Research</span>
+        <h2>Marketing Research</h2>
+        <p>Research that helps you understand your market.</p>
+      </div>
+      <div class="division soon">
+        <span class="badge badge-soon">Coming soon</span>
+        <span class="kicker">Publishing</span>
+        <h2>Publishing</h2>
+        <p>Books and written works.</p>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <span>© 2026 TurnKey Unlimited. All rights reserved.</span>
+      <span>turnkeyunlimited.com</span>
+    </div>
+  </footer>
+</body>
+</html>
